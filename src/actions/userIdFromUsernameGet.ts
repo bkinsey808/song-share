@@ -2,7 +2,7 @@
 
 import { ActionResultType } from "@/features/app-store/consts";
 import { collectionNameGet } from "@/features/firebase/collectionNameGet";
-import { collection } from "@/features/firebase/consts";
+import { Collection } from "@/features/firebase/consts";
 import { db } from "@/features/firebase/firebaseServer";
 import { UserNamesSchema } from "@/features/firebase/schemas";
 import { actionErrorMessageGet } from "@/features/global/actionErrorMessageGet";
@@ -26,7 +26,7 @@ export const userIdFromUsernameGet = async (
 	try {
 		// get the username from the userNames collection
 		const usernamesDoc = await db
-			.collection(collectionNameGet(collection.USER_NAMES))
+			.collection(collectionNameGet(Collection.USER_NAMES))
 			.doc(username)
 			.get();
 		if (!usernamesDoc.exists) {

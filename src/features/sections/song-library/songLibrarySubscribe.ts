@@ -4,7 +4,7 @@ import { safeParse } from "valibot";
 import { keyMap } from "../song/consts";
 import { AppSliceGet, AppSliceSet } from "@/features/app-store/types";
 import { collectionNameGet } from "@/features/firebase/collectionNameGet";
-import { collection } from "@/features/firebase/consts";
+import { Collection } from "@/features/firebase/consts";
 import { useFirestoreClient } from "@/features/firebase/useFirebaseClient";
 import { getKeys } from "@/features/global/getKeys";
 import { SongSchema } from "@/features/sections/song/schemas";
@@ -46,7 +46,7 @@ export const songLibrarySubscribe =
 		try {
 			songIdsToSubscribe.forEach((subscribeSongId) => {
 				const unsubscribeFn = onSnapshot(
-					doc(db, collectionNameGet(collection.SONGS), subscribeSongId),
+					doc(db, collectionNameGet(Collection.SONGS), subscribeSongId),
 					(songSnapshot) => {
 						if (songSnapshot.metadata.fromCache) {
 							clearDb();

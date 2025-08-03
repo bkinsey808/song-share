@@ -5,7 +5,7 @@ import { sessionExtend } from "./sessionExtend";
 import { userDocGet } from "./userDocGet";
 import { ActionResultType } from "@/features/app-store/consts";
 import { collectionNameGet } from "@/features/firebase/collectionNameGet";
-import { collection } from "@/features/firebase/consts";
+import { Collection } from "@/features/firebase/consts";
 import { db } from "@/features/firebase/firebaseServer";
 import { actionErrorMessageGet } from "@/features/global/actionErrorMessageGet";
 
@@ -63,12 +63,12 @@ export const playlistDelete = async (
 
 		// delete the playlist from the playlists collection
 		await db
-			.collection(collectionNameGet(collection.PLAYLISTS))
+			.collection(collectionNameGet(Collection.PLAYLISTS))
 			.doc(playlistId)
 			.delete();
 
 		// update user doc songs with the deleted song removed
-		await db.collection(collectionNameGet(collection.USERS)).doc(uid).update({
+		await db.collection(collectionNameGet(Collection.USERS)).doc(uid).update({
 			playlistIds: newPlaylistIds,
 		});
 

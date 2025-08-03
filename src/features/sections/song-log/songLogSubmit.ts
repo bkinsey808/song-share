@@ -26,6 +26,7 @@ export const songLogSubmit: SongLogSubmit =
 		}
 
 		return form.handleSubmit(async (logFormValues) => {
+			console.log({ logFormValues });
 			const { sessionCookieData } = useAppStore.getState();
 
 			if (!sessionCookieData) {

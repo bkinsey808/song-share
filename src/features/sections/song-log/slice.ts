@@ -9,12 +9,7 @@ import { songLogSubmit } from "./songLogSubmit";
 import { songLogSubscribe } from "./songLogSubscribe";
 import { songLogUnsubscribe } from "./songLogUnsubscribe";
 import { SongLogEntry, SongLogForm } from "./types";
-import {
-	AppSlice,
-	sliceResetFns,
-	useAppStore,
-} from "@/features/app-store/useAppStore";
-import { getKeys } from "@/features/global/getKeys";
+import { AppSlice, sliceResetFns } from "@/features/app-store/useAppStore";
 
 type SongLogSliceState = {
 	songLogForm: UseFormReturn<SongLogForm> | null;
@@ -65,24 +60,3 @@ export const createSongLogSlice: AppSongLogSlice = (set, get) => {
 		songLogUnsubscribe: songLogUnsubscribe(get, set),
 	};
 };
-
-type SongLogEntrySong = SongLogEntry & { songId: string };
-
-// makes it reactive
-export const useSongLogs = (songId?: string | null): SongLogEntrySong[] =>
-	useAppStore((state) => {
-		if (songId) {
-			return (
-				state.songLogs[songId]?.map((entry) => ({ ...entry, songId })) ?? []
-			);
-		}
-		const songIds = getKeys(state.songLogs);
-		const songLogs = songIds.reduce((acc, innerSongId) => {
-			const v = state.songLogs[innerSongId].map((entry) => ({
-				...entry,
-				songId: innerSongId,
-			}));
-			return acc.concat(v);
-		}, [] as SongLogEntrySong[]);
-		return songLogs;
-	});

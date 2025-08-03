@@ -2,7 +2,7 @@
 
 import { ActionResultType } from "@/features/app-store/consts";
 import { collectionNameGet } from "@/features/firebase/collectionNameGet";
-import { collection } from "@/features/firebase/consts";
+import { Collection } from "@/features/firebase/consts";
 import { db } from "@/features/firebase/firebaseServer";
 import { actionErrorMessageGet } from "@/features/global/actionErrorMessageGet";
 import { serverParse } from "@/features/global/serverParse";
@@ -26,7 +26,7 @@ type SongGet = (songId: string) => Promise<
 export const songGet: SongGet = async (songId) => {
 	try {
 		const songDoc = await db
-			.collection(collectionNameGet(collection.SONGS))
+			.collection(collectionNameGet(Collection.SONGS))
 			.doc(songId)
 			.get();
 		if (!songDoc.exists) {

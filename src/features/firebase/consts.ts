@@ -1,4 +1,4 @@
-export const collection = {
+export const Collection = {
 	SONGS: "songs",
 	PLAYLISTS: "playlists",
 	USER_NAMES: "userNames",

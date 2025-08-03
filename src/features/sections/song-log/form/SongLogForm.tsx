@@ -2,9 +2,9 @@ import { valibotResolver } from "@hookform/resolvers/valibot";
 import { JSX, useEffect } from "react";
 import { useForm } from "react-hook-form";
 
-import { SongLogFormSchema } from "./schemas";
-import { songLogFormDefaultGet } from "./songLogFormDefaultGet";
-import { SongLogForm as SongLogFormType } from "./types";
+import { SongLogFormSchema } from "../schemas";
+import { songLogFormDefaultGet } from "../songLogFormDefaultGet";
+import { SongLogForm as SongLogFormType } from "../types";
 import { Button } from "@/components/ui/button";
 import {
 	Form,

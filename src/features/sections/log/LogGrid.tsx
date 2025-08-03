@@ -2,11 +2,11 @@
 
 import { JSX } from "react";
 
-import { useSongLogs } from "../song-log/slice";
 import { Button } from "@/components/ui/button";
 import { useAppStore } from "@/features/app-store/useAppStore";
 import { Grid, GridHeader, GridRow } from "@/features/design-system/Grid";
 import { tw } from "@/features/global/tw";
+import { useSortedFilteredSongLogs } from "@/features/sections/song-log/grid/useSortedFilteredSongLogs";
 
 export const LogGrid = (): JSX.Element => {
 	const {
@@ -17,7 +17,8 @@ export const LogGrid = (): JSX.Element => {
 		iso2formatted,
 	} = useAppStore();
 
-	const songLogs = useSongLogs();
+	const songLogs = useSortedFilteredSongLogs();
+	console.log({ songLogs });
 
 	return (
 		<div data-title="Log Grid">
@@ -30,7 +31,7 @@ export const LogGrid = (): JSX.Element => {
 					const dateLocalFormatted = iso2formatted(songLog.date);
 
 					return (
-						<GridRow key={songLog.logId}>
+						<GridRow key={songLog.songId}>
 							<Button
 								variant="outline"
 								className="min-h-[2rem] justify-start"

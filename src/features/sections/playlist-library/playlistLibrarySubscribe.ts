@@ -3,7 +3,7 @@ import { safeParse } from "valibot";
 
 import { AppSliceGet, AppSliceSet } from "@/features/app-store/types";
 import { collectionNameGet } from "@/features/firebase/collectionNameGet";
-import { collection } from "@/features/firebase/consts";
+import { Collection } from "@/features/firebase/consts";
 import { useFirestoreClient } from "@/features/firebase/useFirebaseClient";
 import { getKeys } from "@/features/global/getKeys";
 import { PlaylistSchema } from "@/features/sections/playlist/schemas";
@@ -51,7 +51,7 @@ export const playlistLibrarySubscribe: PlaylistLibrarySubscribe =
 
 		playlistIdsToSubscribe.forEach((subscribePlaylistId) => {
 			const unsubscribeFn = onSnapshot(
-				doc(db, collectionNameGet(collection.PLAYLISTS), subscribePlaylistId),
+				doc(db, collectionNameGet(Collection.PLAYLISTS), subscribePlaylistId),
 				(playlistSnapshot) => {
 					if (playlistSnapshot.metadata.fromCache) {
 						clearDb();

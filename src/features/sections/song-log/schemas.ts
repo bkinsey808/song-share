@@ -1,4 +1,4 @@
-import { array, object, record, string } from "valibot";
+import { array, boolean, object, optional, record, string } from "valibot";
 
 export const SongLogFormSchema = object({
 	logId: string(),
@@ -11,6 +11,7 @@ export const SongLogEntrySchema = object({
 	logId: string(),
 	notes: string(),
 	date: string(),
+	deleted: boolean(),
 });
 
 export const SongLogSchema = object({
@@ -21,6 +22,7 @@ export const SongLogSchema = object({
 		object({
 			notes: string(),
 			date: string(),
+			deleted: optional(boolean()),
 		}),
 	),
 	logIds: array(string()),

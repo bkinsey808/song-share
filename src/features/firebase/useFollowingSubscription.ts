@@ -7,7 +7,7 @@ import { safeParse } from "valibot";
 import { collectionNameGet } from "./collectionNameGet";
 import { useFirestoreClient } from "./useFirebaseClient";
 import { useAppStore } from "@/features/app-store/useAppStore";
-import { collection } from "@/features/firebase/consts";
+import { Collection } from "@/features/firebase/consts";
 import { UserPublicDocSchema } from "@/features/firebase/schemas";
 import { getKeys } from "@/features/global/getKeys";
 import { sectionId } from "@/features/sections/consts";
@@ -61,7 +61,7 @@ export const useFollowingSubscription = (fuid: string | string[]): void => {
 		}
 
 		const userPublicUnsubscribe = onSnapshot(
-			doc(db, collectionNameGet(collection.USERS_PUBLIC), fuid),
+			doc(db, collectionNameGet(Collection.USERS_PUBLIC), fuid),
 			// eslint-disable-next-line complexity
 			(userPublicSnapshot) => {
 				if (userPublicSnapshot.metadata.fromCache) {
@@ -95,7 +95,7 @@ export const useFollowingSubscription = (fuid: string | string[]): void => {
 					const songUnsubscribe = onSnapshot(
 						doc(
 							db,
-							collectionNameGet(collection.SONGS),
+							collectionNameGet(Collection.SONGS),
 							following.songActiveId,
 						),
 						(songSnapshot) => {
@@ -145,7 +145,7 @@ export const useFollowingSubscription = (fuid: string | string[]): void => {
 					const playlistUnsubscribe = onSnapshot(
 						doc(
 							db,
-							collectionNameGet(collection.PLAYLISTS),
+							collectionNameGet(Collection.PLAYLISTS),
 							following.playlistActiveId,
 						),
 						(playlistSnapshot) => {

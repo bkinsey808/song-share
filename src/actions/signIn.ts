@@ -13,7 +13,7 @@ import { sessionTokenEncode } from "@/features/auth/sessionTokenEncode";
 import { sessionWarningTimestampGet } from "@/features/auth/sessionWarningTimestampGet";
 import { SessionCookieData } from "@/features/auth/types";
 import { collectionNameGet } from "@/features/firebase/collectionNameGet";
-import { collection } from "@/features/firebase/consts";
+import { Collection } from "@/features/firebase/consts";
 import { db } from "@/features/firebase/firebaseServer";
 import { SongRequests } from "@/features/sections/song-requests/types";
 
@@ -119,7 +119,7 @@ export const signIn: SignIn = async ({
 		);
 
 		// write newSongIds, newPlaylistIds, newUserIds to the database
-		await db.collection(collectionNameGet(collection.USERS)).doc(uid).update({
+		await db.collection(collectionNameGet(Collection.USERS)).doc(uid).update({
 			songIds: newSongIds,
 			playlistIds: newPlaylistIds,
 			userIds: newUserIds,

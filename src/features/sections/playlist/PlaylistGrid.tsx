@@ -37,7 +37,8 @@ export const PlaylistGrid = (): JSX.Element => {
 			songs: playlistSongs,
 		};
 		return defaultPlaylistForm;
-	}, [playlist]);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [playlistId]);
 
 	const form = useForm<PlaylistGridForm>({
 		resolver: valibotResolver(PlaylistGridFormSchema),
@@ -48,6 +49,8 @@ export const PlaylistGrid = (): JSX.Element => {
 		control: form.control,
 		name: "songs",
 	});
+
+	console.log({ playlistId });
 
 	// we want to reset the form when the playlistId changes
 	useEffect(() => {

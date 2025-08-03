@@ -7,7 +7,7 @@ import { sessionExtend } from "./sessionExtend";
 import { userDocGet } from "./userDocGet";
 import { ActionResultType } from "@/features/app-store/consts";
 import { collectionNameGet } from "@/features/firebase/collectionNameGet";
-import { collection } from "@/features/firebase/consts";
+import { Collection } from "@/features/firebase/consts";
 import { db } from "@/features/firebase/firebaseServer";
 import { getFormError } from "@/features/form/getFormError";
 import { serverParse } from "@/features/global/serverParse";
@@ -49,14 +49,14 @@ const saveOrCreatePlaylist: SaveOrCreatePlaylist = async (
 			throw new Error("User does not own this playlist");
 		}
 		await db
-			.collection(collectionNameGet(collection.PLAYLISTS))
+			.collection(collectionNameGet(Collection.PLAYLISTS))
 			.doc(playlistId)
 			.update(playlist);
 		return playlistId;
 	}
 
 	const result = await db
-		.collection(collectionNameGet(collection.PLAYLISTS))
+		.collection(collectionNameGet(Collection.PLAYLISTS))
 		.add(playlist);
 	// eslint-disable-next-line no-param-reassign
 	playlistId = result.id;
@@ -124,7 +124,7 @@ export const playlistSave: PlaylistSave = async ({ playlist, playlistId }) => {
 			: Array.from(new Set([...(userDoc.playlistIds ?? []), newPlaylistId]));
 
 		if (!playlistId) {
-			await db.collection(collectionNameGet(collection.USERS)).doc(uid).update({
+			await db.collection(collectionNameGet(Collection.USERS)).doc(uid).update({
 				playlistIds: newPlaylistIds,
 				playlistId: newPlaylistId,
 			});

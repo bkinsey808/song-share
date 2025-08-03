@@ -3,7 +3,7 @@
 import { sessionCookieGet } from "./sessionCookieGet";
 import { ActionResultType } from "@/features/app-store/consts";
 import { collectionNameGet } from "@/features/firebase/collectionNameGet";
-import { collection } from "@/features/firebase/consts";
+import { Collection } from "@/features/firebase/consts";
 import { db } from "@/features/firebase/firebaseServer";
 import { UserDocSchema } from "@/features/firebase/schemas";
 import { UserDoc } from "@/features/firebase/types";
@@ -39,7 +39,7 @@ export const userDocGet = async (
 		}
 
 		const userDocSnapshot = await db
-			.collection(collectionNameGet(collection.USERS))
+			.collection(collectionNameGet(Collection.USERS))
 			.doc(uid)
 			.get();
 		if (!userDocSnapshot.exists) {

@@ -6,7 +6,7 @@ import { playlistGet } from "./playlistGet";
 import { sessionExtend } from "./sessionExtend";
 import { ActionResultType } from "@/features/app-store/consts";
 import { collectionNameGet } from "@/features/firebase/collectionNameGet";
-import { collection } from "@/features/firebase/consts";
+import { Collection } from "@/features/firebase/consts";
 import { db } from "@/features/firebase/firebaseServer";
 import { getFormError } from "@/features/form/getFormError";
 import { serverParse } from "@/features/global/serverParse";
@@ -70,7 +70,7 @@ export const playlistGridSave = async ({
 		}
 
 		await db
-			.collection(collectionNameGet(collection.PLAYLISTS))
+			.collection(collectionNameGet(Collection.PLAYLISTS))
 			.doc(playlistId)
 			.update(playlistGridFormValues);
 

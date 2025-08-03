@@ -4,7 +4,7 @@ import { playlistGet } from "./playlistGet";
 import { sessionExtend } from "./sessionExtend";
 import { ActionResultType } from "@/features/app-store/consts";
 import { collectionNameGet } from "@/features/firebase/collectionNameGet";
-import { collection } from "@/features/firebase/consts";
+import { Collection } from "@/features/firebase/consts";
 import { db } from "@/features/firebase/firebaseServer";
 import { actionErrorMessageGet } from "@/features/global/actionErrorMessageGet";
 
@@ -51,7 +51,7 @@ export const playlistActiveSet = async (
 						!songs.find(({ songId }) => songId === songActiveId)))
 			) {
 				await db
-					.collection(collectionNameGet(collection.USERS_PUBLIC))
+					.collection(collectionNameGet(Collection.USERS_PUBLIC))
 					.doc(uid)
 					.update({
 						playlistActiveId: playlistId,
@@ -59,7 +59,7 @@ export const playlistActiveSet = async (
 					});
 			} else {
 				await db
-					.collection(collectionNameGet(collection.USERS_PUBLIC))
+					.collection(collectionNameGet(Collection.USERS_PUBLIC))
 					.doc(uid)
 					.update({ playlistActiveId: playlistId });
 			}
@@ -71,7 +71,7 @@ export const playlistActiveSet = async (
 		}
 
 		await db
-			.collection(collectionNameGet(collection.USERS_PUBLIC))
+			.collection(collectionNameGet(Collection.USERS_PUBLIC))
 			.doc(uid)
 			.update({ playlistActiveId: playlistId });
 

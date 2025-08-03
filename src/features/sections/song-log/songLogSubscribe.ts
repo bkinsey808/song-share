@@ -4,6 +4,8 @@ import { safeParse } from "valibot";
 import { SongLogSchema } from "./schemas";
 import { SongLogEntry } from "./types";
 import { AppSliceGet, AppSliceSet } from "@/features/app-store/types";
+import { collectionNameGet } from "@/features/firebase/collectionNameGet";
+import { Collection } from "@/features/firebase/consts";
 import { useFirestoreClient } from "@/features/firebase/useFirebaseClient";
 
 type SongLogSubscribe = (
@@ -25,7 +27,9 @@ export const songLogSubscribe: SongLogSubscribe =
 		if (!db) {
 			return;
 		}
-		const songLogsRef = collection(db, "songLogs");
+		const songLogCollectionName = collectionNameGet(Collection.SONG_LOGS);
+
+		const songLogsRef = collection(db, songLogCollectionName);
 		const q = query(songLogsRef, where("uid", "==", uid));
 		const { songLogs } = get();
 
@@ -56,6 +60,7 @@ export const songLogSubscribe: SongLogSubscribe =
 								logId,
 								date: songLog.logs[logId].date,
 								notes: songLog.logs[logId].notes,
+								deleted: !!songLog.logs[logId].deleted,
 							})),
 						};
 					},

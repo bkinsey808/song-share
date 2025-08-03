@@ -2,7 +2,7 @@
 
 import { ActionResultType } from "@/features/app-store/consts";
 import { collectionNameGet } from "@/features/firebase/collectionNameGet";
-import { collection } from "@/features/firebase/consts";
+import { Collection } from "@/features/firebase/consts";
 import { db } from "@/features/firebase/firebaseServer";
 import { actionErrorMessageGet } from "@/features/global/actionErrorMessageGet";
 import { serverParse } from "@/features/global/serverParse";
@@ -26,7 +26,7 @@ export const playlistGet = async (
 > => {
 	try {
 		const playlistDoc = await db
-			.collection(collectionNameGet(collection.PLAYLISTS))
+			.collection(collectionNameGet(Collection.PLAYLISTS))
 			.doc(playlistId)
 			.get();
 		if (!playlistDoc.exists) {

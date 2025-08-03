@@ -3,7 +3,7 @@
 import { sessionCookieGet } from "./sessionCookieGet";
 import { ActionResultType } from "@/features/app-store/consts";
 import { collectionNameGet } from "@/features/firebase/collectionNameGet";
-import { collection } from "@/features/firebase/consts";
+import { Collection } from "@/features/firebase/consts";
 import { db } from "@/features/firebase/firebaseServer";
 import { actionErrorMessageGet } from "@/features/global/actionErrorMessageGet";
 import { serverParse } from "@/features/global/serverParse";
@@ -48,7 +48,7 @@ export const songLogGet: SongLogGet = async ({ songId, uid }) => {
 		}
 
 		const songLogSnapshot = await db
-			.collection(collectionNameGet(collection.SONG_LOGS))
+			.collection(collectionNameGet(Collection.SONG_LOGS))
 			.doc(`${uid}_${songId}`)
 			.get();
 		if (!songLogSnapshot.exists) {
@@ -59,6 +59,8 @@ export const songLogGet: SongLogGet = async ({ songId, uid }) => {
 		if (!songLogData) {
 			return actionErrorMessageGet("Song log data not found");
 		}
+
+		console.log({ songLogData });
 
 		const songLogResult = serverParse(SongLogSchema, songLogData);
 		if (!songLogResult.success) {

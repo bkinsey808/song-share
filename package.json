@@ -82,7 +82,7 @@
     "test": "^3.3.0",
     "ts-jest": "^29.2.2",
     "typescript": "^5",
-    "vercel": "^39.2.0"
+    "vercel": "^39.3.0"
   },
   "pnpm": {
     "overrides": {

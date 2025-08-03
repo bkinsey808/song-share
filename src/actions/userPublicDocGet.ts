@@ -3,7 +3,7 @@
 import { sessionCookieGet } from "./sessionCookieGet";
 import { ActionResultType } from "@/features/app-store/consts";
 import { collectionNameGet } from "@/features/firebase/collectionNameGet";
-import { collection } from "@/features/firebase/consts";
+import { Collection } from "@/features/firebase/consts";
 import { db } from "@/features/firebase/firebaseServer";
 import { UserPublicDocSchema } from "@/features/firebase/schemas";
 import { UserPublicDoc } from "@/features/firebase/types";
@@ -36,7 +36,7 @@ export const userPublicDocGet = async (
 		}
 
 		const userPublicDocSnapshot = await db
-			.collection(collectionNameGet(collection.USERS_PUBLIC))
+			.collection(collectionNameGet(Collection.USERS_PUBLIC))
 			.doc(uid)
 			.get();
 		if (!userPublicDocSnapshot.exists) {

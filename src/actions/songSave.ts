@@ -7,7 +7,7 @@ import { songGet } from "./songGet";
 import { userDocGet } from "./userDocGet";
 import { ActionResultType } from "@/features/app-store/consts";
 import { collectionNameGet } from "@/features/firebase/collectionNameGet";
-import { collection } from "@/features/firebase/consts";
+import { Collection } from "@/features/firebase/consts";
 import { db } from "@/features/firebase/firebaseServer";
 import { getFormError } from "@/features/form/getFormError";
 import { serverParse } from "@/features/global/serverParse";
@@ -44,13 +44,13 @@ const saveOrCreateSong: SaveOrCreateSong = async (songId, uid, song) => {
 			}
 		}
 		await db
-			.collection(collectionNameGet(collection.SONGS))
+			.collection(collectionNameGet(Collection.SONGS))
 			.doc(songId)
 			.set(song);
 		return songId;
 	}
 	const result = await db
-		.collection(collectionNameGet(collection.SONGS))
+		.collection(collectionNameGet(Collection.SONGS))
 		.add(song);
 	// eslint-disable-next-line no-param-reassign
 	songId = result.id;
@@ -101,7 +101,7 @@ export const songSave: SongSave = async ({ song, songId }) => {
 		const newSongId = await saveOrCreateSong(songId, uid, song);
 		const newSongIds = Array.from(new Set([...userDoc.songIds, newSongId]));
 
-		await db.collection(collectionNameGet(collection.USERS)).doc(uid).update({
+		await db.collection(collectionNameGet(Collection.USERS)).doc(uid).update({
 			songIds: newSongIds,
 			songId: newSongId,
 		});

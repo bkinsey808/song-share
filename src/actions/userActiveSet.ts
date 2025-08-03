@@ -1,7 +1,7 @@
 "use server";
 
 import { collectionNameGet } from "@/features/firebase/collectionNameGet";
-import { collection } from "@/features/firebase/consts";
+import { Collection } from "@/features/firebase/consts";
 import { db } from "@/features/firebase/firebaseServer";
 import {
 	UserDocSchema,
@@ -28,7 +28,7 @@ type UserActiveSet = ({
 export const userActiveSet: UserActiveSet = async ({ uid, fuid }) => {
 	// get the fuid user doc
 	const fuidUserDocSnapshot = await db
-		.collection(collectionNameGet(collection.USERS))
+		.collection(collectionNameGet(Collection.USERS))
 		.doc(fuid ?? uid)
 		.get();
 	if (!fuidUserDocSnapshot.exists) {
@@ -55,7 +55,7 @@ export const userActiveSet: UserActiveSet = async ({ uid, fuid }) => {
 		fuidUserDoc.userIds = [uid];
 	}
 	await db
-		.collection(collectionNameGet(collection.USERS))
+		.collection(collectionNameGet(Collection.USERS))
 		.doc(fuid ?? uid)
 		.update({
 			userIds: fuidUserDoc.userIds,
@@ -63,7 +63,7 @@ export const userActiveSet: UserActiveSet = async ({ uid, fuid }) => {
 
 	// get the fuid user public doc
 	const fuidUserPublicDocSnapshot = await db
-		.collection(collectionNameGet(collection.USERS_PUBLIC))
+		.collection(collectionNameGet(Collection.USERS_PUBLIC))
 		.doc(fuid ?? uid)
 		.get();
 	if (!fuidUserPublicDocSnapshot.exists) {
@@ -90,7 +90,7 @@ export const userActiveSet: UserActiveSet = async ({ uid, fuid }) => {
 
 	// update the fuid user public doc
 	await db
-		.collection(collectionNameGet(collection.USERS_PUBLIC))
+		.collection(collectionNameGet(Collection.USERS_PUBLIC))
 		.doc(fuid ?? uid)
 		.update({ usersActive: fuidUserPublicDoc.usersActive });
 

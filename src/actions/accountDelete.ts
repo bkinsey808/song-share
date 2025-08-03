@@ -7,7 +7,7 @@ import { userDocGet } from "./userDocGet";
 import { ActionResultType } from "@/features/app-store/consts";
 import { SESSION_COOKIE_NAME } from "@/features/auth/consts";
 import { collectionNameGet } from "@/features/firebase/collectionNameGet";
-import { collection } from "@/features/firebase/consts";
+import { Collection } from "@/features/firebase/consts";
 import { db } from "@/features/firebase/firebaseServer";
 import { actionErrorMessageGet } from "@/features/global/actionErrorMessageGet";
 
@@ -71,13 +71,13 @@ export const accountDelete = async (): Promise<{
 		// 	return actionErrorMessageGet("Failed to delete playlists");
 		// }
 
-		await db.collection(collectionNameGet(collection.USERS)).doc(uid).delete();
+		await db.collection(collectionNameGet(Collection.USERS)).doc(uid).delete();
 		await db
-			.collection(collectionNameGet(collection.USERS_PUBLIC))
+			.collection(collectionNameGet(Collection.USERS_PUBLIC))
 			.doc(uid)
 			.delete();
 		await db
-			.collection(collectionNameGet(collection.USER_NAMES))
+			.collection(collectionNameGet(Collection.USER_NAMES))
 			.doc(username)
 			.delete();
 

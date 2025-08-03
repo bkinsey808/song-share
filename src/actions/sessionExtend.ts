@@ -11,7 +11,7 @@ import { sessionTokenEncode } from "@/features/auth/sessionTokenEncode";
 import { sessionWarningTimestampGet } from "@/features/auth/sessionWarningTimestampGet";
 import { SessionCookieData } from "@/features/auth/types";
 import { collectionNameGet } from "@/features/firebase/collectionNameGet";
-import { collection } from "@/features/firebase/consts";
+import { Collection } from "@/features/firebase/consts";
 import { db } from "@/features/firebase/firebaseServer";
 import { UserPublicDoc } from "@/features/firebase/types";
 import { actionErrorMessageGet } from "@/features/global/actionErrorMessageGet";
@@ -50,7 +50,7 @@ export const sessionExtend: SessionExtend = async () => {
 		userPublicDoc.usersActive = usersActive;
 
 		await db
-			.collection(collectionNameGet(collection.USERS_PUBLIC))
+			.collection(collectionNameGet(Collection.USERS_PUBLIC))
 			.doc(uid)
 			.update({
 				usersActive,

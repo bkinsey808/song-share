@@ -13,7 +13,7 @@ import { sessionTokenEncode } from "@/features/auth/sessionTokenEncode";
 import { sessionWarningTimestampGet } from "@/features/auth/sessionWarningTimestampGet";
 import { RegistrationData, SessionCookieData } from "@/features/auth/types";
 import { collectionNameGet } from "@/features/firebase/collectionNameGet";
-import { collection } from "@/features/firebase/consts";
+import { Collection } from "@/features/firebase/consts";
 import { db } from "@/features/firebase/firebaseServer";
 import { UserDoc, UserPublicDoc } from "@/features/firebase/types";
 import { serverParse } from "@/features/global/serverParse";
@@ -66,7 +66,7 @@ export const register = async ({
 		const username = registrationData[registerFormFieldKey.Username];
 
 		const usernameSnapshot = await db
-			.collection(collectionNameGet(collection.USER_NAMES))
+			.collection(collectionNameGet(Collection.USER_NAMES))
 			.doc(username)
 			.get();
 		if (usernameSnapshot.exists) {
@@ -105,15 +105,15 @@ export const register = async ({
 		};
 
 		await db
-			.collection(collectionNameGet(collection.USERS))
+			.collection(collectionNameGet(Collection.USERS))
 			.doc(uid)
 			.set(userDoc);
 		await db
-			.collection(collectionNameGet(collection.USERS_PUBLIC))
+			.collection(collectionNameGet(Collection.USERS_PUBLIC))
 			.doc(uid)
 			.set(userPublicDoc);
 		await db
-			.collection(collectionNameGet(collection.USER_NAMES))
+			.collection(collectionNameGet(Collection.USER_NAMES))
 			.doc(username)
 			.set({ uid });
 

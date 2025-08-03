@@ -1,9 +1,9 @@
 import { JSX } from "react";
 
 import { sectionId } from "../consts";
-import { SongLogForm } from "./SongLogForm";
-import { SongLogGrid } from "./SongLogGrid";
 import { SongLogTitle } from "./SongLogTitle";
+import { SongLogForm } from "./form/SongLogForm";
+import { SongLogGrid } from "./grid/SongLogGrid";
 import { SectionAccordion } from "@/features/section/SectionAccordion";
 
 export const SongLog = (): JSX.Element => {

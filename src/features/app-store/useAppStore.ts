@@ -1,6 +1,10 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
+import {
+	SongLogGridFormSlice,
+	createSongLogGridFormSlice,
+} from "../sections/song-log/grid-form/slice";
 import { AuthSlice, createAuthSlice } from "@/features/auth/slice";
 import {
 	FollowingSlice,
@@ -77,6 +81,7 @@ export type AppSlice = ModalSlice &
 	SongLibrarySlice &
 	SongLibraryGridFormSlice &
 	SongLibraryGridSlice &
+	SongLogGridFormSlice &
 	PlaylistLibrarySlice &
 	UserLibrarySlice &
 	FollowingSlice &
@@ -121,6 +126,7 @@ export const useAppStore = create<AppSlice>()(
 			...createSongLibrarySlice(...a),
 			...createSongLibraryGridFormSlice(...a),
 			...createSongLibraryGridSlice(...a),
+			...createSongLogGridFormSlice(...a),
 			...createPlaylistLibrarySlice(...a),
 			...createUserLibrarySlice(...a),
 			...createFollowingSlice(...a),

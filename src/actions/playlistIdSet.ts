@@ -3,7 +3,7 @@
 import { sessionExtend } from "./sessionExtend";
 import { ActionResultType } from "@/features/app-store/consts";
 import { collectionNameGet } from "@/features/firebase/collectionNameGet";
-import { collection } from "@/features/firebase/consts";
+import { Collection } from "@/features/firebase/consts";
 import { db } from "@/features/firebase/firebaseServer";
 import { actionErrorMessageGet } from "@/features/global/actionErrorMessageGet";
 
@@ -30,7 +30,7 @@ export const playlistIdSet = async (
 		const sessionCookieData = extendSessionResult.sessionCookieData;
 		const { uid } = sessionCookieData;
 
-		await db.collection(collectionNameGet(collection.USERS)).doc(uid).update({
+		await db.collection(collectionNameGet(Collection.USERS)).doc(uid).update({
 			playlistId,
 		});
 

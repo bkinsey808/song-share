@@ -1,7 +1,7 @@
 "use server";
 
 import { collectionNameGet } from "@/features/firebase/collectionNameGet";
-import { collection } from "@/features/firebase/consts";
+import { Collection } from "@/features/firebase/consts";
 import { db } from "@/features/firebase/firebaseServer";
 import { UserPublicDocSchema } from "@/features/firebase/schemas";
 import { serverParse } from "@/features/global/serverParse";
@@ -25,7 +25,7 @@ type UserActiveUnset = ({
 export const userActiveUnset: UserActiveUnset = async ({ uid, fuid }) => {
 	// get the fuid user public doc
 	const fuidUserPublicDocSnapshot = await db
-		.collection(collectionNameGet(collection.USERS_PUBLIC))
+		.collection(collectionNameGet(Collection.USERS_PUBLIC))
 		.doc(fuid ?? uid)
 		.get();
 	if (!fuidUserPublicDocSnapshot.exists) {
@@ -51,7 +51,7 @@ export const userActiveUnset: UserActiveUnset = async ({ uid, fuid }) => {
 
 	// update the fuid user public doc
 	await db
-		.collection(collectionNameGet(collection.USERS_PUBLIC))
+		.collection(collectionNameGet(Collection.USERS_PUBLIC))
 		.doc(fuid ?? uid)
 		.update({ usersActive: fuidUserPublicDoc.usersActive });
 

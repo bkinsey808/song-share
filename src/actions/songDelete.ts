@@ -5,7 +5,7 @@ import { songGet } from "./songGet";
 import { userDocGet } from "./userDocGet";
 import { ActionResultType } from "@/features/app-store/consts";
 import { collectionNameGet } from "@/features/firebase/collectionNameGet";
-import { collection } from "@/features/firebase/consts";
+import { Collection } from "@/features/firebase/consts";
 import { db } from "@/features/firebase/firebaseServer";
 import { actionErrorMessageGet } from "@/features/global/actionErrorMessageGet";
 
@@ -61,7 +61,7 @@ export const songDelete: SongDelete = async (songId) => {
 		const deletePlaylistPromises =
 			playlistIds?.map((playlistId) =>
 				db
-					.collection(collectionNameGet(collection.PLAYLISTS))
+					.collection(collectionNameGet(Collection.PLAYLISTS))
 					.doc(playlistId)
 					.delete(),
 			) ?? [];
@@ -75,7 +75,7 @@ export const songDelete: SongDelete = async (songId) => {
 
 		// delete from the songLogs collection
 		const songLogsQuerySnapshot = await db
-			.collection(collectionNameGet(collection.SONG_LOGS))
+			.collection(collectionNameGet(Collection.SONG_LOGS))
 			.where("songId", "==", songId)
 			.get();
 
@@ -96,14 +96,14 @@ export const songDelete: SongDelete = async (songId) => {
 
 		// delete the song form the songs collection
 		await db
-			.collection(collectionNameGet(collection.SONGS))
+			.collection(collectionNameGet(Collection.SONGS))
 			.doc(songId)
 			.update({ deleted: true });
 
 		const songIds = userDocSongIds.filter((id) => id !== songId);
 
 		// update user doc songs with the deleted song removed
-		await db.collection(collectionNameGet(collection.USERS)).doc(uid).update({
+		await db.collection(collectionNameGet(Collection.USERS)).doc(uid).update({
 			songIds,
 		});
 

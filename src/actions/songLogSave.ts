@@ -6,7 +6,7 @@ import { sessionExtend } from "./sessionExtend";
 import { songLogGet } from "./songLogGet";
 import { ActionResultType } from "@/features/app-store/consts";
 import { collectionNameGet } from "@/features/firebase/collectionNameGet";
-import { collection } from "@/features/firebase/consts";
+import { Collection } from "@/features/firebase/consts";
 import { db } from "@/features/firebase/firebaseServer";
 import { getFormError } from "@/features/form/getFormError";
 import { serverParse } from "@/features/global/serverParse";
@@ -62,9 +62,10 @@ export const songLogSave: SongLogSave = async (logFormValues) => {
 			songId: logFormValues.songId,
 			uid,
 		});
+		console.log({ songLogResult });
 		if (songLogResult.actionResultType === ActionResultType.ERROR) {
 			await db
-				.collection(collectionNameGet(collection.SONG_LOGS))
+				.collection(collectionNameGet(Collection.SONG_LOGS))
 				.doc(`${uid}_${logFormValues.songId}`)
 				.set({
 					songId: logFormValues.songId,
@@ -88,8 +89,10 @@ export const songLogSave: SongLogSave = async (logFormValues) => {
 				[logFormValues.logId]: logFormValues,
 			};
 
+			const songLogCollectionName = collectionNameGet(Collection.SONG_LOGS);
+			console.log({ newLogIds, newLogs, songLogCollectionName });
 			await db
-				.collection(collectionNameGet(collection.SONG_LOGS))
+				.collection(songLogCollectionName)
 				.doc(`${uid}_${logFormValues.songId}`)
 				.update({
 					logIds: newLogIds,

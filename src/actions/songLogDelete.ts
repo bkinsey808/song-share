@@ -4,7 +4,7 @@ import { sessionExtend } from "./sessionExtend";
 import { songLogGet } from "./songLogGet";
 import { ActionResultType } from "@/features/app-store/consts";
 import { collectionNameGet } from "@/features/firebase/collectionNameGet";
-import { collection } from "@/features/firebase/consts";
+import { Collection } from "@/features/firebase/consts";
 import { db } from "@/features/firebase/firebaseServer";
 import { actionErrorMessageGet } from "@/features/global/actionErrorMessageGet";
 
@@ -58,12 +58,12 @@ export const songLogDelete: SongLogDelete = async ({ songId, logId }) => {
 
 		if (logIds.length === 0) {
 			await db
-				.collection(collectionNameGet(collection.SONG_LOGS))
+				.collection(collectionNameGet(Collection.SONG_LOGS))
 				.doc(`${uid}_${songId}`)
 				.delete();
 		} else {
 			await db
-				.collection(collectionNameGet(collection.SONG_LOGS))
+				.collection(collectionNameGet(Collection.SONG_LOGS))
 				.doc(`${uid}_${songId}`)
 				.update({
 					songId,

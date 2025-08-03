@@ -5,7 +5,7 @@ import { collectionNameGet } from "../firebase/collectionNameGet";
 import { useFirestoreClient } from "../firebase/useFirebaseClient";
 import { getKeys } from "../global/getKeys";
 import { AppSliceGet, AppSliceSet } from "@/features/app-store/types";
-import { collection } from "@/features/firebase/consts";
+import { Collection } from "@/features/firebase/consts";
 import {
 	UserDocSchema,
 	UserPublicDocSchema,
@@ -31,7 +31,7 @@ export const userSubscribe: UserSubscribe =
 			return;
 		}
 		const userUnsubscribeFn = onSnapshot(
-			doc(db, collectionNameGet(collection.USERS), uid),
+			doc(db, collectionNameGet(Collection.USERS), uid),
 			// eslint-disable-next-line complexity
 			(userSnapshot) => {
 				if (userSnapshot.metadata.fromCache) {
@@ -93,7 +93,7 @@ export const userSubscribe: UserSubscribe =
 		);
 
 		const userPublicUnsubscribeFn = onSnapshot(
-			doc(db, collectionNameGet(collection.USERS_PUBLIC), uid),
+			doc(db, collectionNameGet(Collection.USERS_PUBLIC), uid),
 			// eslint-disable-next-line complexity
 			(userPublicSnapshot) => {
 				if (!userPublicSnapshot.exists) {

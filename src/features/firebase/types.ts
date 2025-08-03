@@ -1,9 +1,9 @@
 import { InferOutput } from "valibot";
 
-import { collection } from "./consts";
+import { Collection } from "./consts";
 import { UserDocSchema, UserPublicDocSchema } from "./schemas";
 
 export type UserDoc = InferOutput<typeof UserDocSchema>;
 export type UserPublicDoc = InferOutput<typeof UserPublicDocSchema>;
 
-export type Collection = (typeof collection)[keyof typeof collection];
+export type Collection = (typeof Collection)[keyof typeof Collection];
